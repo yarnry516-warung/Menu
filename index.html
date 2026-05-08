@@ -1,0 +1,48 @@
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f0f0f0; }
+  .card { background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; }
+  button { background: #25D366; color: white; padding: 15px; width: 100%; border: none; border-radius: 8px; font-size: 18px; margin-top: 10px; }
+  h3 { margin: 0; }
+</style>
+
+<div class="card">
+  <h2>Menu Warung Raha</h2>
+  <input type="checkbox" value="5000" onclick="hitung()"> Indomie Goreng - Rp 5.000<br><br>
+  <input type="checkbox" value="3000" onclick="hitung()"> Teh Manis Hangat - Rp 3.000<br><br>
+  <input type="checkbox" value="2000" onclick="hitung()"> Gorengan - Rp 2.000<br><br>
+  <input type="checkbox" value="8000" onclick="hitung()"> Nasi Ayam - Rp 8.000<br><br>
+  
+  <h3>Total: Rp <span id="total">0</span></h3>
+  <button onclick="pesanWA()">Pesan Sekarang via WA</button>
+</div>
+
+<script>
+let total = 0;
+let pesanan = [];
+
+function hitung(){
+  total = 0;
+  pesanan = [];
+  let ceklis = document.querySelectorAll('input:checked');
+  
+  ceklis.forEach(item => {
+    total += parseInt(item.value);
+    pesanan.push(item.nextSibling.textContent.trim());
+  });
+  
+  document.getElementById('total').innerText = total.toLocaleString('id-ID');
+}
+
+function pesanWA(){
+  if(total == 0){
+    alert("Pilih menu dulu bro!");
+    return;
+  }
+  
+  let nomor = "6282210547123"; // GANTI PAKE NOMOR LU
+  let daftarPesanan = pesanan.join('%0A- '); 
+  let teks = `Halo kak, saya mau pesan:%0A- ${daftarPesanan}%0A%0ATotal: Rp ${total.toLocaleString('id-ID')}`;
+  
+  window.open("https://wa.me/" + nomor + "?text=" + teks);
+}
+</script>
